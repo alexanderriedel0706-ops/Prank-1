@@ -1,1 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eine kleine Überraschung 😂</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 24px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #171717, #481313);
+      color: #fff; font-family: Arial, sans-serif; text-align: center;
+    }
+    main { width: min(100%, 560px); }
+    h1 { color: #ff5555; font-size: clamp(30px, 7vw, 48px); }
+    p { color: #eee; font-size: 20px; }
+    button {
+      margin-top: 24px; padding: 15px 34px; border: 0; border-radius: 999px;
+      background: #ff3838; color: white; font-size: 20px; font-weight: 700;
+      cursor: pointer; transition: transform .15s, background .15s;
+    }
+    button:hover { background: #d91f1f; transform: scale(1.06); }
+    #surprise { display: none; }
+    #surprise img {
+      display: block; width: min(100%, 330px); max-height: 55vh;
+      object-fit: contain; margin: 18px auto; border-radius: 14px;
+    }
+    #surprise h1 { font-size: clamp(38px, 9vw, 64px); }
+    .small { font-size: 14px; color: #bbb; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="start">
+      <h1>Hey, du! 👀</h1>
+      <p>Ich hab eine wichtige Nachricht für dich …</p>
+      <button type="button" id="next">Next ➜</button>
+    </section>
 
+    <section id="surprise" aria-live="polite">
+      <h1>HAHA, VERARSCHT! 😂</h1>
+      <img
+        src="https://media1.tenor.com/m/Od8ul4ntZGcAAAAd/changuito.gif"
+        alt="Animiertes Affen-GIF mit frechem Mittelfinger"
+      >
+      <p>Erwischt. 🐒</p>
+      <p class="small">GIF: Tenor</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("next").addEventListener("click", function () {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("surprise").style.display = "block";
+    });
+  </script>
+</body>
+</html>
